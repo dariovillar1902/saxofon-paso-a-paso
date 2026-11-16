@@ -1,4 +1,4 @@
-/** Music theory for a saxophone, with Spanish (solfège) note names. All pitches are WRITTEN pitches as MIDI numbers. */
+/** Teoría musical para saxo, con nombres de notas en español. Todas las alturas son notas ESCRITAS, como números MIDI. */
 
 export type Note = { m: number | null; d: number }; // m = written MIDI pitch (null = rest), d = length in quarter-note beats
 export type Instrument = "alto" | "tenor";
@@ -48,10 +48,10 @@ export function fingering(m: number): KeyId[] | null {
 }
 
 export const KEY_NAME: Record<KeyId, string> = {
-  oct: "Octave key", palmD: "Palm key Re", palmEb: "Palm key Mi♭", palmF: "Palm key Fa", L1: "Si key", bis: "Bis Si♭ key",
-  L2: "La key", L3: "Sol key", gs: "Sol♯ key", cs: "Low Do♯ key", lowB: "Low Si key", lowBb: "Low Si♭ key",
-  sideE: "High Mi side key", sideC: "Side Do key", sideBb: "Side Si♭ key", R1: "Fa key", R2: "Mi key", R3: "Re key",
-  rEb: "Mi♭ key", rC: "Low Do key",
+  oct: "Llave de octava", palmD: "Llave de palma Re", palmEb: "Llave de palma Mi♭", palmF: "Llave de palma Fa", L1: "Llave Si",
+  bis: "Llave Si♭ bis", L2: "Llave La", L3: "Llave Sol", gs: "Llave Sol♯", cs: "Llave Do♯ grave", lowB: "Llave Si grave",
+  lowBb: "Llave Si♭ grave", sideE: "Llave lateral Mi agudo", sideC: "Llave lateral Do", sideBb: "Llave lateral Si♭",
+  R1: "Llave Fa", R2: "Llave Mi", R3: "Llave Re", rEb: "Llave Mi♭", rC: "Llave Do grave",
 };
 export type FingerId = "LT" | "LP" | "L1" | "L2" | "L3" | "L4" | "RS" | "R1" | "R2" | "R3" | "R4";
 export const FINGER_OF: Record<KeyId, FingerId> = {
@@ -60,25 +60,25 @@ export const FINGER_OF: Record<KeyId, FingerId> = {
 };
 
 export function register(m: number) {
-  if (m < 62) return "Lowest notes · pinky keys";
-  if (m < 74) return "Low register · no octave key";
-  if (m < 86) return "Upper register · octave key";
-  return "Palm keys · highest notes";
+  if (m < 62) return "Notas más graves · llaves del meñique";
+  if (m < 74) return "Registro grave · sin llave de octava";
+  if (m < 86) return "Registro agudo · con llave de octava";
+  return "Llaves de palma · notas más agudas";
 }
 export function tips(m: number): string[] {
   const t: string[] = [];
   const pc = ((m % 12) + 12) % 12;
-  if (m < 62) t.push("Relax your jaw, open your throat and use plenty of slow, warm air. Press the pinky key firmly so it seals.");
-  else if (m < 74) t.push("No octave key. Keep the air steady and your fingers close to the keys.");
-  else if (m < 86) t.push("Same fingers as the note an octave lower, plus the octave key under your left thumb. Rock the thumb onto it; don't lift it off the rest.");
-  else t.push("Press the palm keys with the inside of your left hand, near the index knuckle. Use fast, focused air.");
-  if (m === 71) t.push("The easiest first note: only your left index finger.");
-  if (m === 67) t.push("All three left-hand fingers; the right hand rests on its keys without pressing.");
-  if (pc === 10 && m < 86) t.push("Alternatives: Si key + Fa key (left index + right index), or Si key + side Si♭ key.");
-  if (pc === 0 && m >= 72 && m < 86) t.push("Alternative for fast Si–Do changes: Si key + side Do key with your right index.");
-  if (pc === 1 && m >= 73) t.push("No fingers pressed. Hold the sax steady with your thumbs and neck strap. This note tends to sound sharp, so relax your lip a little.");
-  if (pc === 6 && m < 86) t.push("Fa♯ uses the right middle finger only, not the index.");
-  if (pc === 8 && m < 86) t.push("The Sol♯ key is the top key of the left pinky table.");
+  if (m < 62) t.push("Aflojá la mandíbula, abrí la garganta y usá bastante aire, lento y tibio. Apretá firme la llave del meñique para que cierre bien.");
+  else if (m < 74) t.push("Sin llave de octava. Mantené el aire parejo y los dedos cerca de las llaves.");
+  else if (m < 86) t.push("Los mismos dedos que la nota una octava más grave, más la llave de octava con el pulgar izquierdo. Inclinás el pulgar sobre la llave, sin despegarlo del apoyo.");
+  else t.push("Apretá las llaves de palma con la parte interna de la mano izquierda, cerca del nudillo del índice. Usá aire rápido y concentrado.");
+  if (m === 71) t.push("La primera nota más fácil: solo el índice izquierdo.");
+  if (m === 67) t.push("Los tres dedos de la mano izquierda; la derecha descansa sobre sus llaves sin apretar.");
+  if (pc === 10 && m < 86) t.push("Alternativas: llave Si + llave Fa (índice izquierdo + índice derecho), o llave Si + llave lateral Si♭.");
+  if (pc === 0 && m >= 72 && m < 86) t.push("Alternativa para pasar rápido de Si a Do: llave Si + llave lateral Do con el índice derecho.");
+  if (pc === 1 && m >= 73) t.push("Ningún dedo apretado. Sostené el saxo firme con los pulgares y el arnés. Esta nota tiende a sonar alta, así que aflojá un poco el labio.");
+  if (pc === 6 && m < 86) t.push("El Fa♯ se hace solo con el mayor derecho, no con el índice.");
+  if (pc === 8 && m < 86) t.push("La llave Sol♯ es la de arriba de la mesa del meñique izquierdo.");
   return t;
 }
 
@@ -116,7 +116,7 @@ export const toTokens = (notes: Note[]) =>
 export const tsBeats = (ts?: string) => { const [n, d] = String(ts || "4/4").split("/").map(Number); return (n * 4) / (d || 4); };
 
 /* ---------------- difficulty & transposition ---------------- */
-export const LEVELS = ["", "Beginner", "Easy", "Intermediate", "Advanced", "Expert"] as const;
+export const LEVELS = ["", "Principiante", "Fácil", "Intermedio", "Avanzado", "Experto"] as const;
 
 export function estimateLevel(notes: Note[], tempo = 90): number {
   const ms = notes.filter((n) => n.m != null).map((n) => n.m as number);

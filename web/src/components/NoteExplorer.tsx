@@ -72,7 +72,7 @@ export function NoteExplorer() {
           </div>
           <div className="row spread">
             <div className="row">
-              <span className="label">Sharp / flat</span>
+              <span className="label">Sostenido / bemol</span>
               <div className="seg">
                 {[[-1, "♭"], [0, "♮"], [1, "♯"]].map(([a, s]) => (
                   <button key={a} type="button" aria-pressed={sp.a === a} onClick={() => pick(sp.l, a as number, sp.oct)}>{s}</button>
@@ -80,7 +80,7 @@ export function NoteExplorer() {
               </div>
             </div>
             <div className="row">
-              <span className="label">Octave</span>
+              <span className="label">Octava</span>
               <div className="seg">
                 {[3, 4, 5, 6].map((o) => (
                   <button key={o} type="button" aria-pressed={sp.oct === o} onClick={() => pick(sp.l, sp.a, o)}>{o}</button>
@@ -88,25 +88,25 @@ export function NoteExplorer() {
               </div>
             </div>
             <div className="row">
-              <button className="btn" type="button" aria-label="Half step down" onClick={() => show(Math.max(LOW, m - 1), true)}>◀</button>
-              <button className="btn" type="button" aria-label="Half step up" onClick={() => show(Math.min(HIGH, m + 1), true)}>▶</button>
+              <button className="btn" type="button" aria-label="Bajar un semitono" onClick={() => show(Math.max(LOW, m - 1), true)}>◀</button>
+              <button className="btn" type="button" aria-label="Subir un semitono" onClick={() => show(Math.min(HIGH, m + 1), true)}>▶</button>
             </div>
           </div>
         </div>
 
         <div className="card stack">
-          <div className="bignote"><span className="nm">{sol(m)}</span><span className="muted">{en(m)} · octave {sp.oct}{alt ? ` · also called ${alt}` : ""}</span></div>
+          <div className="bignote"><span className="nm">{sol(m)}</span><span className="muted">{en(m)} · octava {sp.oct}{alt ? ` · también llamada ${alt}` : ""}</span></div>
           <div className="row">
-            <span className="pill">{keys ? register(m) : "Out of range"}</span>
-            <span className="pill">Sounds as {solO(m + CONCERT_OFFSET[inst])} on the piano ({inst})</span>
+            <span className="pill">{keys ? register(m) : "Fuera de registro"}</span>
+            <span className="pill">Suena como {solO(m + CONCERT_OFFSET[inst])} en el piano ({inst === "alto" ? "alto" : "tenor"})</span>
           </div>
           <Staff notes={[{ m, d: 4 }]} bars={false} minWidth={200} />
           <ul className="tips">
-            {keys ? tips(m).map((t) => <li key={t}>{t}</li>) : <li className="warn">{solO(m)} is outside the normal saxophone range (Si♭3 to Fa6). Pick another octave.</li>}
+            {keys ? tips(m).map((t) => <li key={t}>{t}</li>) : <li className="warn">{solO(m)} está fuera del registro normal del saxo (de Si♭3 a Fa6). Elegí otra octava.</li>}
           </ul>
           <div className="row">
-            <button className="btn pri" type="button" disabled={!keys} onClick={() => show(m, true)}>▶ Hear it</button>
-            <button className="btn" type="button" onClick={walkScale}>Walk the Do mayor scale</button>
+            <button className="btn pri" type="button" disabled={!keys} onClick={() => show(m, true)}>▶ Escuchar</button>
+            <button className="btn" type="button" onClick={walkScale}>Recorrer la escala de Do mayor</button>
           </div>
         </div>
 

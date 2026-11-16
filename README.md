@@ -1,6 +1,6 @@
 # Saxofón Paso a Paso
 
-Learn the saxophone with Spanish note names (Do, Re, Mi, Fa, Sol, La, Si). A 3D saxophone shows which keys to press for every note, songs are ordered by difficulty, and you can import your own sheet music.
+Learn the saxophone with Spanish note names (Do, Re, Mi, Fa, Sol, La, Si). The app UI is in Spanish (Rioplatense). A 3D saxophone shows which keys to press for every note, songs are ordered by difficulty, and you can import your own sheet music.
 
 | Folder | What | Stack | Deploy |
 |---|---|---|---|

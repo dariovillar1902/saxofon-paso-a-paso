@@ -66,9 +66,9 @@ public class MusicXmlParserTests
     }
 
     [Theory]
-    [InlineData("not xml at all", "not valid MusicXML")]
-    [InlineData("<score-timewise/>", "Timewise")]
-    [InlineData("<score-partwise><part id='P1'><measure/></part></score-partwise>", "No notes")]
+    [InlineData("not xml at all", "no es un MusicXML válido")]
+    [InlineData("<score-timewise/>", "timewise")]
+    [InlineData("<score-partwise><part id='P1'><measure/></part></score-partwise>", "No se encontraron notas")]
     public void Rejects_bad_input_with_readable_errors(string xml, string expected)
     {
         var ex = Assert.Throws<ScoreParseException>(() => MusicXmlParser.ParseXml(xml, "a.xml"));

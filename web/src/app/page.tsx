@@ -8,53 +8,53 @@ export default function BasicsPage() {
   return (
     <>
       <div className="stack tight">
-        <h1>Start here</h1>
-        <p className="lede">Every note uses Spanish names (Do, Re, Mi, Fa, Sol, La, Si), and a 3D saxophone shows which keys to press. Notes are shown as <b>written</b> for saxophone, the way sax sheet music is printed. Follow these three steps on day one.</p>
+        <h1>Empezá por acá</h1>
+        <p className="lede">Las notas usan los nombres de siempre (Do, Re, Mi, Fa, Sol, La, Si) y un saxo en 3D te muestra qué llaves apretar. Las notas aparecen <b>escritas</b> para saxo, como en las partituras de saxo. Seguí estos tres pasos el primer día.</p>
       </div>
 
       <div className="path">
-        <div className="card stack tight"><span className="n">1</span><h3>Set up and make a sound</h3><p className="small muted">Read the cards below: assembling, mouth position and breathing. Then blow a long, steady note with no keys pressed.</p></div>
-        <div className="card stack tight"><span className="n">2</span><h3>Learn Si, La and Sol</h3><p className="small muted">These three use only the left hand. They are the traditional first notes.</p>
-          <div className="row"><Link className="btn" href="/notes?m=71">Si</Link><Link className="btn" href="/notes?m=69">La</Link><Link className="btn" href="/notes?m=67">Sol</Link></div></div>
-        <div className="card stack tight"><span className="n">3</span><h3>Play your first song</h3><p className="small muted">“Hot Cross Buns” uses only Si, La and Sol. Play along slowly with the animation.</p>
-          <div className="row"><Link className="btn pri" href="/songs/hot-cross-buns">Open the song</Link></div></div>
+        <div className="card stack tight"><span className="n">1</span><h3>Armá el saxo y sacá un sonido</h3><p className="small muted">Leé las tarjetas de abajo: armado, posición de la boca y respiración. Después soplá una nota larga y pareja sin apretar ninguna llave.</p></div>
+        <div className="card stack tight"><span className="n">2</span><h3>Aprendé Si, La y Sol</h3><p className="small muted">Las tres se tocan solo con la mano izquierda. Son las primeras notas de siempre.</p>
+          <div className="row"><Link className="btn" href="/notas?m=71">Si</Link><Link className="btn" href="/notas?m=69">La</Link><Link className="btn" href="/notas?m=67">Sol</Link></div></div>
+        <div className="card stack tight"><span className="n">3</span><h3>Tocá tu primera canción</h3><p className="small muted">“Hot Cross Buns” usa solo Si, La y Sol. Tocala despacio siguiendo la animación.</p>
+          <div className="row"><Link className="btn pri" href="/canciones/hot-cross-buns">Abrir la canción</Link></div></div>
       </div>
 
       <div className="bgrid">
-        <div className="card stack"><h3>Assembling the sax</h3><ol>
-          <li>Hang the neck strap first, then hook the body onto it.</li>
-          <li>Wet the reed in your mouth for a minute.</li>
-          <li>Place the reed&apos;s flat side on the mouthpiece; the tips line up, with a hair of mouthpiece showing.</li>
-          <li>Slide the ligature over, screws to the right, and tighten gently.</li>
-          <li>Push the mouthpiece about a third of the way onto the neck cork, then attach the neck to the body.</li></ol></div>
-        <div className="card stack"><h3>Mouth position (embouchure)</h3><ul>
-          <li>Roll your lower lip slightly over your bottom teeth.</li>
-          <li>Rest your top teeth on top of the mouthpiece, about 1 cm from the tip.</li>
-          <li>Close the corners of your mouth around it like a drawstring. Don&apos;t puff your cheeks.</li>
-          <li>Too squeaky? Take a little less mouthpiece. Airy and weak? Take a little more.</li></ul></div>
-        <div className="card stack"><h3>Breathing and starting a note</h3><ul>
-          <li>Breathe low, into your belly, not your shoulders.</li>
-          <li>Blow warm, steady air, as if fogging a cold window, but faster.</li>
-          <li>Start each note with your tongue touching the reed, then say “ta” or “da” to release it.</li>
-          <li>Practise long tones: hold one note for 8 slow counts, keeping it even.</li></ul></div>
-        <div className="card stack"><h3>Holding the sax</h3><ul>
-          <li><b>Left hand on top</b>, right hand below.</li>
-          <li>Left thumb rests on the round thumb rest, touching the octave key behind it.</li>
-          <li>Right thumb goes under the hook near the bottom.</li>
-          <li>Keep fingers curved and close to the pearl keys. Press with the pads of your fingers.</li></ul></div>
-        <div className="card stack"><h3>Reading notes: Do Re Mi on the staff</h3>
+        <div className="card stack"><h3>Cómo armar el saxo</h3><ol>
+          <li>Colgate primero el arnés (la correa) y después enganchá el cuerpo.</li>
+          <li>Humedecé la caña en la boca durante un minuto.</li>
+          <li>Apoyá el lado plano de la caña sobre la boquilla; las puntas quedan alineadas, con apenas un pelito de boquilla a la vista.</li>
+          <li>Pasá la abrazadera, con los tornillos a la derecha, y ajustala suave.</li>
+          <li>Meté la boquilla hasta un tercio del corcho del tudel y después encastrá el tudel en el cuerpo.</li></ol></div>
+        <div className="card stack"><h3>Posición de la boca (embocadura)</h3><ul>
+          <li>Doblá un poco el labio inferior sobre los dientes de abajo.</li>
+          <li>Apoyá los dientes de arriba sobre la boquilla, a 1 cm de la punta más o menos.</li>
+          <li>Cerrá las comisuras alrededor como un cordón. No infles los cachetes.</li>
+          <li>¿Chilla mucho? Meté un poco menos de boquilla. ¿Suena soplado y débil? Meté un poco más.</li></ul></div>
+        <div className="card stack"><h3>Respirar y empezar una nota</h3><ul>
+          <li>Respirá bajo, con la panza, no con los hombros.</li>
+          <li>Soplá aire tibio y parejo, como para empañar un vidrio frío, pero más rápido.</li>
+          <li>Empezá cada nota con la lengua tocando la caña y soltala diciendo “ta” o “da”.</li>
+          <li>Practicá notas largas: sostené una nota 8 tiempos lentos, bien pareja.</li></ul></div>
+        <div className="card stack"><h3>Cómo sostener el saxo</h3><ul>
+          <li><b>Mano izquierda arriba</b>, mano derecha abajo.</li>
+          <li>El pulgar izquierdo va en el apoyo redondo, tocando la llave de octava que está detrás.</li>
+          <li>El pulgar derecho va debajo del gancho, cerca de la parte de abajo.</li>
+          <li>Dedos curvos y cerca de las llaves con nácar. Apretá con las yemas.</li></ul></div>
+        <div className="card stack"><h3>Leer notas: Do Re Mi en el pentagrama</h3>
           <Staff notes={READING} bars={false} />
-          <p className="small muted">Lines from the bottom: <b>Mi Sol Si Re Fa</b>. Spaces: <b>Fa La Do Mi</b>. Do4 (middle Do) sits on a small extra line below the staff.</p></div>
-        <div className="card stack"><h3>Why my sax sounds “different” from the piano</h3>
-          <p className="small">The sax is a transposing instrument. On an <b>alto</b>, a written Do sounds like Mi♭ on the piano; on a <b>tenor</b>, it sounds like Si♭. This app always shows the written note (what you finger), and its sound plays the real pitch of the sax you choose at the top.</p></div>
-        <div className="card stack"><h3>A 20-minute practice routine</h3><ol>
-          <li>5 min: long tones on Sol, La, Si, then lower notes.</li>
-          <li>5 min: a scale (Sol mayor, then Do mayor), slowly.</li>
-          <li>10 min: a song, first in step mode, then playing along.</li></ol></div>
-        <div className="card stack"><h3>Caring for it</h3><ul>
-          <li>After playing, pull a swab through the body and neck.</li>
-          <li>Take the reed off, dry it, and keep it in a reed case.</li>
-          <li>Never carry the sax by the keys or the neck.</li></ul></div>
+          <p className="small muted">Líneas desde abajo: <b>Mi Sol Si Re Fa</b>. Espacios: <b>Fa La Do Mi</b>. El Do4 (Do central) va en una línea adicional debajo del pentagrama.</p></div>
+        <div className="card stack"><h3>¿Por qué mi saxo suena “distinto” que el piano?</h3>
+          <p className="small">El saxo es un instrumento transpositor. En el <b>alto</b>, un Do escrito suena como un Mi♭ del piano; en el <b>tenor</b>, como un Si♭. La app siempre muestra la nota escrita (la que digitás) y el sonido reproduce la altura real del saxo que elijas arriba.</p></div>
+        <div className="card stack"><h3>Una rutina de 20 minutos</h3><ol>
+          <li>5 min: notas largas en Sol, La y Si, y después más graves.</li>
+          <li>5 min: una escala (Sol mayor y después Do mayor), despacio.</li>
+          <li>10 min: una canción, primero nota por nota y después tocando junto con la app.</li></ol></div>
+        <div className="card stack"><h3>Cuidados</h3><ul>
+          <li>Después de tocar, pasá el limpiador por el cuerpo y el tudel.</li>
+          <li>Sacá la caña, secala y guardala en un estuche de cañas.</li>
+          <li>Nunca agarres el saxo de las llaves ni del tudel.</li></ul></div>
       </div>
     </>
   );

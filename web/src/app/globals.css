@@ -74,7 +74,10 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .status.bad { color: var(--bad); }
 input[type="range"] { accent-color: var(--press); }
 input[type="text"], input[type="number"], select { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); padding: 6px 8px; }
-input[type="file"] { max-width: 100%; font-size: 0.85rem; }
+.btn.file { position: relative; width: fit-content; cursor: pointer; }
+.btn.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.btn.file.off { opacity: 0.45; cursor: default; }
+.btn.file:focus-within { outline: 2.5px solid var(--press); outline-offset: 2px; }
 textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
 
 /* layouts */
@@ -88,7 +91,8 @@ textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border
 .path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .path .n { font-family: var(--f-display); font-weight: 800; color: var(--press); font-size: 1.4rem; }
 .form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-.form label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+.form label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; min-width: 0; }
+.form input, .form select { width: 100%; min-width: 0; }
 .links { gap: 12px; font-weight: 600; }
 @media (max-width: 900px) { .workbench, .songs, .grid3, .path { grid-template-columns: minmax(0, 1fr); } }
 

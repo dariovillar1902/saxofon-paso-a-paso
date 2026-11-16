@@ -72,7 +72,7 @@ public sealed class ClaudeSheetReader(IConfiguration config, ILogger<ClaudeSheet
 
     public async Task<ParsedScore> ReadAsync(IReadOnlyList<SheetImage> pages, CancellationToken ct)
     {
-        if (!IsConfigured) throw new SheetReaderException("Reading photos is not set up on this server.", StatusCodes.Status503ServiceUnavailable);
+        if (!IsConfigured) throw new SheetReaderException("La lectura de fotos no está configurada en este servidor.", StatusCodes.Status503ServiceUnavailable);
         _client ??= new AnthropicClient { ApiKey = _apiKey };
 
         var content = new List<BetaContentBlockParam>();
@@ -111,18 +111,18 @@ public sealed class ClaudeSheetReader(IConfiguration config, ILogger<ClaudeSheet
         }
         catch (AnthropicRateLimitException)
         {
-            throw new SheetReaderException("The music reader is busy. Try again in a minute.", StatusCodes.Status429TooManyRequests);
+            throw new SheetReaderException("El lector de partituras está ocupado. Probá de nuevo en un minuto.", StatusCodes.Status429TooManyRequests);
         }
         catch (AnthropicApiException ex)
         {
             log.LogError(ex, "Claude request failed");
-            throw new SheetReaderException("The music reader failed. Try again, or use MusicXML.", StatusCodes.Status502BadGateway);
+            throw new SheetReaderException("El lector de partituras falló. Probá de nuevo o usá MusicXML.", StatusCodes.Status502BadGateway);
         }
 
         if (response.StopReason == "refusal")
-            throw new SheetReaderException("This image could not be read as sheet music.", StatusCodes.Status422UnprocessableEntity);
+            throw new SheetReaderException("No se pudo leer esta imagen como partitura.", StatusCodes.Status422UnprocessableEntity);
         if (response.StopReason == "max_tokens")
-            throw new SheetReaderException("The piece is too long to read at once. Try fewer pages.", StatusCodes.Status422UnprocessableEntity);
+            throw new SheetReaderException("La obra es demasiado larga para leerla de una vez. Probá con menos páginas.", StatusCodes.Status422UnprocessableEntity);
 
         var json = string.Concat(response.Content.Select(b => b.Value).OfType<BetaTextBlock>().Select(t => t.Text));
         return ToScore(json);
@@ -134,7 +134,7 @@ public sealed class ClaudeSheetReader(IConfiguration config, ILogger<ClaudeSheet
         try { t = JsonSerializer.Deserialize<Transcription>(json, new JsonSerializerOptions(JsonSerializerDefaults.Web)); }
         catch (JsonException) { t = null; }
         if (t?.Notes is null || t.Notes.Count == 0)
-            throw new SheetReaderException("No melody was found. Try a sharper, straight-on photo of one page.", StatusCodes.Status422UnprocessableEntity);
+            throw new SheetReaderException("No se encontró una melodía. Probá con una foto más nítida y de frente, de una sola página.", StatusCodes.Status422UnprocessableEntity);
 
         var pcs = new Dictionary<string, int> { ["C"] = 0, ["D"] = 2, ["E"] = 4, ["F"] = 5, ["G"] = 7, ["A"] = 9, ["B"] = 11 };
         var notes = t.Notes
@@ -144,12 +144,12 @@ public sealed class ClaudeSheetReader(IConfiguration config, ILogger<ClaudeSheet
                 : new ScoreNote(12 * (n.Octave + 1) + pc + Math.Clamp(n.Alter, -2, 2), n.Beats))
             .ToList();
         if (!notes.Any(n => n.Midi is not null))
-            throw new SheetReaderException("No melody was found. Try a sharper, straight-on photo of one page.", StatusCodes.Status422UnprocessableEntity);
+            throw new SheetReaderException("No se encontró una melodía. Probá con una foto más nítida y de frente, de una sola página.", StatusCodes.Status422UnprocessableEntity);
 
         var ts = System.Text.RegularExpressions.Regex.IsMatch(t.TimeSignature ?? "", @"^\d{1,2}/\d{1,2}$") ? t.TimeSignature! : "4/4";
-        var title = string.IsNullOrWhiteSpace(t.Title) ? "Imported song" : t.Title.Trim()[..Math.Min(80, t.Title.Trim().Length)];
+        var title = string.IsNullOrWhiteSpace(t.Title) ? "Canción importada" : t.Title.Trim()[..Math.Min(80, t.Title.Trim().Length)];
         return new ParsedScore(title, ts, t.Tempo is > 20 and < 400 ? t.Tempo : null, notes,
-            ["Transcribed automatically. Compare it with your sheet before practising."]);
+            ["Transcripción automática. Comparala con tu partitura antes de practicar."]);
     }
 
     private sealed record Transcription(string? Title, string? TimeSignature, int? Tempo, List<TNote>? Notes);

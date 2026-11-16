@@ -11,6 +11,7 @@ import { PREVIEW_KEY } from "./SongsView";
 
 type Raw = { title: string; notes: Note[]; ts: string; tempo: number };
 type Status = { text: string; kind?: "good" | "bad" };
+const notas = (n: number) => `${n} ${n === 1 ? "nota" : "notas"}`;
 const TIME_SIGS = ["4/4", "3/4", "2/4", "6/8", "12/8", "5/4"];
 const EXAMPLE = "Sol4:1 Sol4:1 Re5:1 Re5:1 | Mi5:1 Mi5:1 Re5:2 | Do5:1 Do5:1 Si4:1 Si4:1 | La4:1 La4:1 Sol4:2";
 
@@ -48,10 +49,10 @@ export function ImportPanel() {
 
   const fromText = () => {
     const p = parseTokens(text);
-    if (!p.notes.length) { setStatus({ text: "No notes found. Try something like: Sol4:1 La4:1 Si4:2", kind: "bad" }); return; }
-    load({ title: "My song", notes: p.notes, ts: "4/4", tempo: 90 }, p.bad.length
-      ? { text: `Skipped ${p.bad.length} item(s) that couldn't be read: ${p.bad.slice(0, 5).join(", ")}`, kind: "bad" }
-      : { text: `Read ${p.notes.length} notes.`, kind: "good" });
+    if (!p.notes.length) { setStatus({ text: "No encontré notas. Probá con algo como: Sol4:1 La4:1 Si4:2", kind: "bad" }); return; }
+    load({ title: "Mi canción", notes: p.notes, ts: "4/4", tempo: 90 }, p.bad.length
+      ? { text: `Salteé ${p.bad.length} elemento(s) que no pude leer: ${p.bad.slice(0, 5).join(", ")}`, kind: "bad" }
+      : { text: `Leí ${notas(p.notes.length)}.`, kind: "good" });
   };
 
   const fromXml = async (file: File) => {
@@ -59,21 +60,21 @@ export function ImportPanel() {
     try {
       const s = await importMusicXml(file);
       load({ title: s.title, notes: s.notes, ts: s.ts, tempo: s.tempo ?? 90 },
-        { text: [`Read “${s.title}”: ${s.notes.length} notes.`, ...s.warnings, "If it was written for piano or voice, change “The sheet is written for”."].join(" "), kind: "good" });
+        { text: [`Leí “${s.title}”: ${notas(s.notes.length)}.`, ...s.warnings, "Si estaba escrita para piano o voz, cambiá “La partitura está escrita para”."].join(" "), kind: "good" });
     } catch (e) { setStatus({ text: (e as Error).message, kind: "bad" }); }
     finally { setBusy(false); }
   };
 
   const fromImages = async (files: File[]) => {
     abort.current = new AbortController();
-    setBusy(true); setReading(true); setStatus({ text: "Reading your sheet music. This can take up to a minute…" });
+    setBusy(true); setReading(true); setStatus({ text: "Leyendo tu partitura. Puede tardar hasta un minuto…" });
     try {
       const s = await importImages(files, abort.current.signal);
       setText(toTokens(s.notes));
       load({ title: s.title, notes: s.notes, ts: s.ts, tempo: s.tempo ?? 90 },
-        { text: `Transcribed ${s.notes.length} notes. Compare with your sheet; you can fix notes in “Type the notes” and preview again.`, kind: "good" });
+        { text: `Transcribí ${notas(s.notes.length)}. Comparalas con tu partitura; podés corregirlas en “Escribí las notas” y volver a previsualizar.`, kind: "good" });
     } catch (e) {
-      setStatus((e as Error).name === "AbortError" ? { text: "Stopped." } : { text: (e as Error).message, kind: "bad" });
+      setStatus((e as Error).name === "AbortError" ? { text: "Cancelado." } : { text: (e as Error).message, kind: "bad" });
     } finally { setBusy(false); setReading(false); abort.current = null; }
   };
 
@@ -81,43 +82,49 @@ export function ImportPanel() {
     if (!result) return null;
     const t = Math.max(30, Math.min(240, tempo || 90));
     return {
-      id: "u" + Date.now().toString(36), title: (title.trim() || "My song").slice(0, 80),
-      sub: "Imported · " + new Date().toLocaleDateString(), kind: "Imported", level, tempo: t, ts, src: toTokens(result.notes),
+      id: "u" + Date.now().toString(36), title: (title.trim() || "Mi canción").slice(0, 80),
+      sub: "Importada · " + new Date().toLocaleDateString("es-AR"), kind: "Imported", level, tempo: t, ts, src: toTokens(result.notes),
     };
   };
 
   const serverNote = !API_URL
-    ? "The import server isn't connected yet, so this option is off. Typing notes works."
-    : caps === "loading" ? "Checking the import server…" : caps == null ? "The import server isn't reachable right now." : null;
-  const imageOff = serverNote ?? (caps !== "loading" && caps && !caps.image ? "Reading photos isn't set up on the server yet." : null);
+    ? "El servidor de importación todavía no está conectado, así que esta opción está apagada. Escribir las notas sí funciona."
+    : caps === "loading" ? "Consultando el servidor de importación…" : caps == null ? "No se puede llegar al servidor de importación en este momento." : null;
+  const imageOff = serverNote ?? (caps !== "loading" && caps && !caps.image ? "La lectura de fotos todavía no está configurada en el servidor." : null);
 
   return (
     <div className="stack">
       <div className="grid3">
         <div className="card stack">
-          <h3>MusicXML file</h3>
-          <p className="small muted">The most accurate option. Most notation apps export it (MuseScore: File → Export → MusicXML). Accepts <code>.musicxml</code>, <code>.xml</code> and <code>.mxl</code>. The top line of the score is used.</p>
-          <input id="fXml" type="file" accept=".musicxml,.xml,.mxl" disabled={!!serverNote || busy}
-            onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void fromXml(f); }} />
+          <h3>Archivo MusicXML</h3>
+          <p className="small muted">La opción más precisa. Casi todos los programas de partituras lo exportan (MuseScore: Archivo → Exportar → MusicXML). Acepta <code>.musicxml</code>, <code>.xml</code> y <code>.mxl</code>. Se usa la línea de arriba de la partitura.</p>
+          <label className={`btn file ${serverNote || busy ? "off" : ""}`}>
+            Elegir archivo
+            <input id="fXml" type="file" accept=".musicxml,.xml,.mxl" disabled={!!serverNote || busy}
+              onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void fromXml(f); }} />
+          </label>
           {serverNote && <p className="small warn">{serverNote}</p>}
         </div>
         <div className="card stack">
-          <h3>Photo or PDF</h3>
-          <p className="small muted">Claude reads a photo, screenshot or PDF of the sheet music and writes out the melody. Check the result before saving.</p>
+          <h3>Foto o PDF</h3>
+          <p className="small muted">Claude lee una foto, captura o PDF de la partitura y escribe la melodía. Revisá el resultado antes de guardar.</p>
+          <label className={`btn file ${imageOff || busy ? "off" : ""}`}>
+            Elegir fotos o PDF
           <input id="fImg" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple disabled={!!imageOff || busy}
             onChange={(e) => {
               const fs = [...(e.target.files ?? [])].slice(0, caps && caps !== "loading" ? caps.maxImageFiles : 5);
               e.target.value = "";
               if (fs.length) void fromImages(fs);
             }} />
+          </label>
           {imageOff && <p className="small warn">{imageOff}</p>}
-          {reading && <button className="btn" type="button" onClick={() => abort.current?.abort()}>Stop</button>}
+          {reading && <button className="btn" type="button" onClick={() => abort.current?.abort()}>Cancelar</button>}
         </div>
         <div className="card stack">
-          <h3>Type the notes</h3>
-          <p className="small muted">Spanish names with octave and length in beats: <code>Sol4:1</code> is a quarter note, <code>:2</code> half, <code>:0.5</code> eighth. Use <code>#</code> or <code>b</code> for sharps and flats, and <code>r:1</code> for a rest.</p>
+          <h3>Escribí las notas</h3>
+          <p className="small muted">Nombre de la nota con octava y duración en tiempos: <code>Sol4:1</code> es una negra, <code>:2</code> blanca, <code>:0.5</code> corchea. Usá <code>#</code> o <code>b</code> para sostenidos y bemoles, y <code>r:1</code> para un silencio.</p>
           <textarea id="tNotes" spellCheck={false} value={text} onChange={(e) => setText(e.target.value)} />
-          <div className="row"><button className="btn" type="button" onClick={fromText}>Preview these notes</button></div>
+          <div className="row"><button className="btn" type="button" onClick={fromText}>Previsualizar estas notas</button></div>
         </div>
       </div>
 
@@ -125,40 +132,40 @@ export function ImportPanel() {
 
       {raw && result && (
         <div className="card stack" ref={previewRef}>
-          <h3>Check and save</h3>
+          <h3>Revisá y guardá</h3>
           <div className="form">
-            <label>Title <input id="iTitle" type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-            <label>The sheet is written for
+            <label>Título <input id="iTitle" type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+            <label>La partitura está escrita para
               <select id="iSrc" value={src} onChange={(e) => setSrc(e.target.value as SheetSource)}>
-                <option value="same">Saxophone (my instrument)</option>
-                <option value="concert">Concert pitch: piano, voice, guitar, flute, violin</option>
-                <option value="bb">B♭ instrument: trumpet, clarinet, tenor or soprano sax</option>
-                <option value="eb">E♭ instrument: alto or baritone sax</option>
+                <option value="same">Saxo (mi instrumento)</option>
+                <option value="concert">Tono real (en Do): piano, voz, guitarra, flauta, violín</option>
+                <option value="bb">Instrumento en Si♭: trompeta, clarinete, saxo tenor o soprano</option>
+                <option value="eb">Instrumento en Mi♭: saxo alto o barítono</option>
               </select>
             </label>
-            <label>Tempo (beats per minute) <input id="iTempo" type="number" min={30} max={240} value={tempo} onChange={(e) => setTempo(+e.target.value)} /></label>
-            <label>Time signature
+            <label>Tempo (pulsos por minuto) <input id="iTempo" type="number" min={30} max={240} value={tempo} onChange={(e) => setTempo(+e.target.value)} /></label>
+            <label>Compás
               <select id="iTs" value={ts} onChange={(e) => setTs(e.target.value)}>
                 {[...new Set([...TIME_SIGS, ts])].map((t) => <option key={t}>{t}</option>)}
               </select>
             </label>
           </div>
           <div className="row">
-            <span className="pill">Level {level} · {LEVELS[level]}</span>
-            <span className="small muted">{result.notes.length} notes{result.moved ? ` · ${result.moved} note(s) moved an octave to fit the sax range` : ""}</span>
+            <span className="pill">Nivel {level} · {LEVELS[level]}</span>
+            <span className="small muted">{notas(result.notes.length)}{result.moved ? ` · ${result.moved} nota(s) movida(s) una octava para entrar en el registro del saxo` : ""}</span>
           </div>
           <Staff notes={result.notes} barBeats={tsBeats(ts)} />
           <div className="row">
             <button className="btn pri" type="button" onClick={() => {
               const s = makeSong(); if (!s) return;
               setMine([...mine, s]);
-              router.push(`/songs/${s.id}`);
-            }}>Save to My imports</button>
+              router.push(`/canciones/${s.id}`);
+            }}>Guardar en Mis importadas</button>
             <button className="btn" type="button" onClick={() => {
               const s = makeSong(); if (!s) return;
-              try { sessionStorage.setItem(PREVIEW_KEY, JSON.stringify({ ...s, sub: "Not saved" })); } catch { /* blocked */ }
-              router.push("/songs/preview");
-            }}>Practise without saving</button>
+              try { sessionStorage.setItem(PREVIEW_KEY, JSON.stringify({ ...s, sub: "Sin guardar" })); } catch { /* blocked */ }
+              router.push("/canciones/preview");
+            }}>Practicar sin guardar</button>
           </div>
         </div>
       )}

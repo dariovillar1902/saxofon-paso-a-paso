@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LEVELS, fingering, solO, tsBeats, type Instrument, type Note } from "@/lib/music";
-import { LIBRARY, hydrate, type Song, type SongDef } from "@/lib/songs";
+import { KIND_LABEL, LIBRARY, hydrate, type Song, type SongDef } from "@/lib/songs";
 import { synth } from "@/lib/audio";
 import { useInstrument, useMySongs } from "@/lib/storage";
 import { SaxView } from "./sax/SaxView";
@@ -52,17 +52,17 @@ export function SongsView({ songId }: { songId: string }) {
     <div className="songs">
       <aside className="stack">
         <div className="seg">
-          {([["all", "All"], ["lib", "Built-in"], ["mine", "My imports"]] as const).map(([f, label]) => (
+          {([["all", "Todas"], ["lib", "Incluidas"], ["mine", "Mis importadas"]] as const).map(([f, label]) => (
             <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>{label}</button>
           ))}
         </div>
-        {groups.length === 0 && <p className="small muted">No imported songs yet. Use <Link href="/import">Import sheet music</Link> to add one.</p>}
+        {groups.length === 0 && <p className="small muted">Todavía no importaste canciones. Usá <Link href="/importar">Importar partitura</Link> para agregar una.</p>}
         {groups.map((g) => (
           <div key={g.l} className="stack tight">
-            <div className="lvl"><span className="label">Level {g.l} · {LEVELS[g.l]}</span><span className="stars">{stars(g.l)}</span></div>
+            <div className="lvl"><span className="label">Nivel {g.l} · {LEVELS[g.l]}</span><span className="stars">{stars(g.l)}</span></div>
             {g.items.map((s) => (
-              <Link key={s.id} href={`/songs/${s.id}`} className="sitem" aria-current={s.id === song?.id ? "true" : undefined} scroll={false}>
-                <b>{s.title}</b><span className="pill">{s.mine ? "Yours" : s.kind}</span><span className="sub">{s.sub}</span>
+              <Link key={s.id} href={`/canciones/${s.id}`} className="sitem" aria-current={s.id === song?.id ? "true" : undefined} scroll={false}>
+                <b>{s.title}</b><span className="pill">{s.mine ? "Tuya" : KIND_LABEL[s.kind]}</span><span className="sub">{s.sub}</span>
               </Link>
             ))}
           </div>
@@ -70,12 +70,12 @@ export function SongsView({ songId }: { songId: string }) {
       </aside>
 
       {!song && (!hydrated || songId === "preview") ? (
-        <div className="card"><p className="muted">Loading the song…</p></div>
+        <div className="card"><p className="muted">Cargando la canción…</p></div>
       ) : !song ? (
-        <div className="card stack"><h2>Song not found</h2><p className="muted">It may have been imported in another browser. Imported songs are saved only on the device where you imported them.</p></div>
+        <div className="card stack"><h2>No encontramos la canción</h2><p className="muted">Puede que la hayas importado en otro navegador. Las canciones importadas se guardan solo en el dispositivo donde las importaste.</p></div>
       ) : (
         <Player key={song.id} song={song} inst={inst} canDelete={!!song.mine && !preview}
-          onDelete={() => { setMine(mine.filter((s) => s.id !== song.id)); router.push("/songs"); }} />
+          onDelete={() => { setMine(mine.filter((s) => s.id !== song.id)); router.push("/canciones"); }} />
       )}
     </div>
   );
@@ -193,21 +193,21 @@ function Player({ song, inst, canDelete, onDelete }: { song: Song; inst: Instrum
           <div className="card stack">
             <div className="row spread top">
               <div className="stack tight"><h2>{song.title}</h2><span className="muted">{song.sub}</span></div>
-              <div className="row"><span className="pill">Level {song.level} · {LEVELS[song.level]}</span><span className="pill">{song.ts} · {song.notes.length} notes</span></div>
+              <div className="row"><span className="pill">Nivel {song.level} · {LEVELS[song.level]}</span><span className="pill">{song.ts} · {song.notes.length} notas</span></div>
             </div>
             <div className="row small">
-              <span className="label">Notes you&apos;ll need</span>
+              <span className="label">Notas que vas a usar</span>
               {needed.map((m) => (
-                <button key={m} type="button" className="chip" title="Show fingering" onClick={() => { stop(); setPreview1(m); synth.hear(m, inst, 0.7); }}>{solO(m)}</button>
+                <button key={m} type="button" className="chip" title="Ver digitación" onClick={() => { stop(); setPreview1(m); synth.hear(m, inst, 0.7); }}>{solO(m)}</button>
               ))}
             </div>
             <Staff ref={staffRef} notes={song.notes} barBeats={tsBeats(song.ts)} pickup={song.pickup ?? 0} current={preview1 == null ? idx : -1}
               onNoteClick={(i) => { if (run.current) playFrom(i); else { setIdx(i); setPreview1(null); const n = song.notes[i]; if (n.m != null) synth.hear(n.m, inst, 0.7); } }} />
             <div className="row">
-              <button className="btn pri" type="button" onClick={toggle}>{isPlaying ? "❚❚ Pause" : "▶ Play"}</button>
-              <button className="btn" type="button" aria-label="Back to start" onClick={() => { const was = !!run.current; stop(); setIdx(0); if (was) playFrom(0); }}>⏮</button>
-              <button className="btn" type="button" aria-label="Previous note" onClick={() => step(-1)}>◀</button>
-              <button className="btn" type="button" aria-label="Next note" onClick={() => step(1)}>▶</button>
+              <button className="btn pri" type="button" onClick={toggle}>{isPlaying ? "❚❚ Pausa" : "▶ Reproducir"}</button>
+              <button className="btn" type="button" aria-label="Volver al principio" onClick={() => { const was = !!run.current; stop(); setIdx(0); if (was) playFrom(0); }}>⏮</button>
+              <button className="btn" type="button" aria-label="Nota anterior" onClick={() => step(-1)}>◀</button>
+              <button className="btn" type="button" aria-label="Nota siguiente" onClick={() => step(1)}>▶</button>
               <label className="row small">Tempo
                 <input type="range" min={40} max={180} step={2} value={tempo} onChange={(e) => setTempo(+e.target.value)}
                   onPointerUp={() => { if (run.current) playFrom(idx); }} />
@@ -215,20 +215,20 @@ function Player({ song, inst, canDelete, onDelete }: { song: Song; inst: Instrum
               </label>
             </div>
             <div className="row small">
-              <label className="row"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Sound</label>
-              <label className="row"><input type="checkbox" checked={countIn} onChange={(e) => setCountIn(e.target.checked)} /> Count-in</label>
-              <label className="row"><input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} /> Loop</label>
+              <label className="row"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Sonido</label>
+              <label className="row"><input type="checkbox" checked={countIn} onChange={(e) => setCountIn(e.target.checked)} /> Cuenta previa</label>
+              <label className="row"><input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} /> Repetir</label>
               {canDelete && (
                 <button className="btn push" type="button" style={confirmDelete ? { color: "var(--bad)" } : undefined}
-                  onClick={() => { if (!confirmDelete) { setConfirmDelete(true); return; } onDelete(); }}>{confirmDelete ? "Click again to delete" : "Delete this song"}</button>
+                  onClick={() => { if (!confirmDelete) { setConfirmDelete(true); return; } onDelete(); }}>{confirmDelete ? "Hacé clic de nuevo para borrar" : "Borrar esta canción"}</button>
               )}
             </div>
           </div>
           <div className="workbench">
             <div className="card stack now">
-              <span className="label">{preview1 != null ? "Fingering" : "Now"}</span>
-              <span className="nm">{counting ? "Ready…" : shownM == null ? "Rest" : solO(shownM)}</span>
-              <span className="muted">{preview1 != null ? "" : next ? `Next: ${next.m == null ? "rest" : solO(next.m)}` : "Last note"}</span>
+              <span className="label">{preview1 != null ? "Digitación" : "Ahora"}</span>
+              <span className="nm">{counting ? "Preparate…" : shownM == null ? "Silencio" : solO(shownM)}</span>
+              <span className="muted">{preview1 != null ? "" : next ? `Sigue: ${next.m == null ? "silencio" : solO(next.m)}` : "Última nota"}</span>
               <Hands keys={keys} />
             </div>
             <div className="card saxcard">

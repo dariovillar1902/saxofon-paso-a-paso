@@ -1,6 +1,6 @@
 import type { Note } from "./music";
 
-/** Base URL of the .NET API, e.g. https://api.example.com. Unset = import features that need the server are off. */
+/** URL base de la API .NET, p. ej. https://api.example.com. Sin definir = las importaciones que necesitan el servidor quedan apagadas. */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
 
 export type ImportCapabilities = { musicXml: boolean; image: boolean; maxImageFiles: number; maxUploadBytes: number };
@@ -8,9 +8,9 @@ type ApiScore = { title: string; timeSignature: string; tempo: number | null; no
 export type ImportedScore = { title: string; ts: string; tempo: number | null; notes: Note[]; warnings: string[] };
 
 async function fail(res: Response): Promise<never> {
-  let msg = `The server answered ${res.status}.`;
+  let msg = `El servidor respondió ${res.status}.`;
   try { const p = await res.json(); if (p?.detail) msg = p.detail; } catch { /* not JSON */ }
-  if (res.status === 429) msg = "Too many imports right now. Try again later.";
+  if (res.status === 429) msg = "Demasiadas importaciones por ahora. Probá de nuevo más tarde.";
   throw new Error(msg);
 }
 const toScore = (s: ApiScore): ImportedScore => ({

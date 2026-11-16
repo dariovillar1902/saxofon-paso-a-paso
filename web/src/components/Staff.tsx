@@ -42,7 +42,7 @@ function NoteGlyph({ n, x, i, labels, current, onClick }: { n: Note; x: number; 
       <g className={cls} onClick={handler}>
         {hl}
         <text className={styles.music} x={x} y={80} fontSize={40} textAnchor="middle">{g}</text>
-        {labels && <text className={styles.lbl} x={x} y={140} textAnchor="middle">rest</text>}
+        {labels && <text className={styles.lbl} x={x} y={140} textAnchor="middle">sil.</text>}
       </g>
     );
   }
@@ -69,7 +69,7 @@ function NoteGlyph({ n, x, i, labels, current, onClick }: { n: Note; x: number; 
   );
 }
 
-/** A treble staff with Spanish note names under each note. */
+/** Pentagrama en clave de sol con el nombre de cada nota debajo. */
 export const Staff = forwardRef<HTMLDivElement, Props>(function Staff(
   { notes, barBeats = 4, pickup = 0, current = -1, labels = true, bars = true, minWidth = 0, onNoteClick }, ref,
 ) {
@@ -77,7 +77,7 @@ export const Staff = forwardRef<HTMLDivElement, Props>(function Staff(
   const W = Math.max(end + 4, minWidth), H = labels ? 150 : 122;
   return (
     <div className={styles.box} ref={ref}>
-      <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="Music staff">
+      <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="Pentagrama">
         {[0, 1, 2, 3, 4].map((k) => <line key={k} className={styles.line} x1={0} x2={W} y1={60 + k * 10} y2={60 + k * 10} />)}
         <text className={styles.music} x={8} y={90} fontSize={40}>{"\u{1D11E}"}</text>
         {barXs.map((bx) => <line key={bx} className={styles.bar} x1={bx} x2={bx} y1={60} y2={100} />)}

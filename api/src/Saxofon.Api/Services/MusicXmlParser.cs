@@ -33,7 +33,7 @@ public static partial class MusicXmlParser
     {
         ZipArchive zip;
         try { zip = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true); }
-        catch (InvalidDataException) { throw new ScoreParseException("This .mxl file is not a valid compressed MusicXML file."); }
+        catch (InvalidDataException) { throw new ScoreParseException("Este archivo .mxl no es un MusicXML comprimido válido."); }
 
         using (zip)
         {
@@ -50,7 +50,7 @@ public static partial class MusicXmlParser
                 .FirstOrDefault(n => !n.StartsWith("META-INF", StringComparison.OrdinalIgnoreCase)
                     && (n.EndsWith(".xml", StringComparison.OrdinalIgnoreCase) || n.EndsWith(".musicxml", StringComparison.OrdinalIgnoreCase)));
             var entry = path is null ? null : zip.GetEntry(path);
-            if (entry is null) throw new ScoreParseException("No score was found inside the .mxl file.");
+            if (entry is null) throw new ScoreParseException("No se encontró ninguna partitura dentro del archivo .mxl.");
             using var sr = new StreamReader(entry.Open());
             return sr.ReadToEnd();
         }
@@ -65,15 +65,15 @@ public static partial class MusicXmlParser
             using var xr = XmlReader.Create(new StringReader(xml), settings);
             doc = XDocument.Load(xr);
         }
-        catch (XmlException) { throw new ScoreParseException("This file is not valid MusicXML."); }
+        catch (XmlException) { throw new ScoreParseException("Este archivo no es un MusicXML válido."); }
 
-        var root = doc.Root ?? throw new ScoreParseException("This file is empty.");
+        var root = doc.Root ?? throw new ScoreParseException("El archivo está vacío.");
         if (root.Name.LocalName == "score-timewise")
-            throw new ScoreParseException("Timewise MusicXML is not supported. Export it again as standard (partwise) MusicXML.");
+            throw new ScoreParseException("El MusicXML \"timewise\" no está soportado. Volvé a exportarlo como MusicXML estándar (partwise).");
         if (root.Name.LocalName != "score-partwise")
-            throw new ScoreParseException("This file is not a MusicXML score.");
+            throw new ScoreParseException("Este archivo no es una partitura MusicXML.");
 
-        var part = El(root, "part").FirstOrDefault() ?? throw new ScoreParseException("No music was found in this file.");
+        var part = El(root, "part").FirstOrDefault() ?? throw new ScoreParseException("No se encontró música en este archivo.");
         var title = (Desc(root, "work-title").FirstOrDefault()?.Value
                      ?? Desc(root, "movement-title").FirstOrDefault()?.Value
                      ?? Path.GetFileNameWithoutExtension(fileName)).Trim();
@@ -142,12 +142,12 @@ public static partial class MusicXmlParser
         }
 
         if (!notes.Any(n => n.Midi is not null))
-            throw new ScoreParseException("No notes were found in the first part of this file.");
-        if (sawChords) warnings.Add("Chords were found; only the top written note of each was kept.");
-        if (sawOtherVoices) warnings.Add("Extra voices or a second staff were found; only the first line was kept.");
+            throw new ScoreParseException("No se encontraron notas en la primera parte de este archivo.");
+        if (sawChords) warnings.Add("Había acordes; se dejó solo la nota más aguda de cada uno.");
+        if (sawOtherVoices) warnings.Add("Había más voces o un segundo pentagrama; se dejó solo la primera línea.");
 
         return new ParsedScore(
-            string.IsNullOrWhiteSpace(title) ? "Imported song" : title,
+            string.IsNullOrWhiteSpace(title) ? "Canción importada" : title,
             timeSig ?? "4/4",
             tempo,
             notes.Select(n => new ScoreNote(n.Midi, n.Beats)).ToList(),

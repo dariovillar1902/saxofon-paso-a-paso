@@ -50,10 +50,10 @@ import.MapGet("/capabilities", (ISheetReader reader) =>
 
 import.MapPost("/musicxml", async (IFormFile file) =>
 {
-    if (file.Length == 0) return Problem("The file is empty.", 400);
+    if (file.Length == 0) return Problem("El archivo está vacío.", 400);
     var name = file.FileName ?? "score.xml";
     if (!new[] { ".xml", ".musicxml", ".mxl" }.Any(e => name.EndsWith(e, StringComparison.OrdinalIgnoreCase)))
-        return Problem("Upload a .musicxml, .xml or .mxl file.", 415);
+        return Problem("Subí un archivo .musicxml, .xml o .mxl.", 415);
     try
     {
         await using var s = file.OpenReadStream();
@@ -67,15 +67,15 @@ import.MapPost("/musicxml", async (IFormFile file) =>
 
 import.MapPost("/image", async (IFormFileCollection files, ISheetReader reader, CancellationToken ct) =>
 {
-    if (!reader.IsConfigured) return Problem("Reading photos is not set up on this server.", 503);
-    if (files.Count == 0) return Problem("Add at least one photo or PDF.", 400);
-    if (files.Count > MaxImageFiles) return Problem($"Send at most {MaxImageFiles} files at once.", 400);
+    if (!reader.IsConfigured) return Problem("La lectura de fotos no está configurada en este servidor.", 503);
+    if (files.Count == 0) return Problem("Agregá al menos una foto o un PDF.", 400);
+    if (files.Count > MaxImageFiles) return Problem($"Mandá como máximo {MaxImageFiles} archivos a la vez.", 400);
 
     var allowed = new HashSet<string> { "image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf" };
     var pages = new List<SheetImage>();
     foreach (var f in files)
     {
-        if (!allowed.Contains(f.ContentType)) return Problem($"{f.FileName}: use a JPEG, PNG, WebP or PDF file.", 415);
+        if (!allowed.Contains(f.ContentType)) return Problem($"{f.FileName}: usá un archivo JPEG, PNG, WebP o PDF.", 415);
         await using var s = f.OpenReadStream();
         using var ms = new MemoryStream();
         await s.CopyToAsync(ms, ct);

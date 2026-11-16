@@ -6,7 +6,7 @@ import { Staff } from "./Staff";
 
 const POOL = [62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84];
 
-/** "Name that note": show a note on the staff, the learner picks Do–Si. */
+/** "¿Qué nota es?": muestra una nota en el pentagrama y el alumno elige Do–Si. */
 export function Quiz({ onAnswer }: { onAnswer: (m: number) => void }) {
   const [m, setM] = useState(71);
   const [picked, setPicked] = useState<number | null>(null);
@@ -28,8 +28,8 @@ export function Quiz({ onAnswer }: { onAnswer: (m: number) => void }) {
 
   return (
     <div className="card stack">
-      <div className="row spread"><h3>Quiz: name the note</h3><span className="pill">{score.right} / {score.total}</span></div>
-      <p className="small muted">Which note is on the staff? After you answer, the sax shows its fingering.</p>
+      <div className="row spread"><h3>Desafío: ¿qué nota es?</h3><span className="pill">{score.right} / {score.total}</span></div>
+      <p className="small muted">¿Qué nota hay en el pentagrama? Cuando respondas, el saxo te muestra su digitación.</p>
       <Staff notes={[{ m, d: 4 }]} bars={false} labels={false} minWidth={200} />
       <div className="quiz">
         {LET.map((l, i) => (
@@ -39,9 +39,9 @@ export function Quiz({ onAnswer }: { onAnswer: (m: number) => void }) {
       </div>
       <div className="row spread">
         <span className={`status ${picked == null ? "" : picked === correct ? "good" : "bad"}`} role="status">
-          {picked == null ? "" : picked === correct ? `Yes! That's ${solO(m)}. Here's how to finger it.` : `It's ${solO(m)}. Here's how to finger it.`}
+          {picked == null ? "" : picked === correct ? `¡Sí! Es ${solO(m)}. Así se digita.` : `Es ${solO(m)}. Así se digita.`}
         </span>
-        <button className="btn" type="button" onClick={next}>Next note</button>
+        <button className="btn" type="button" onClick={next}>Otra nota</button>
       </div>
     </div>
   );

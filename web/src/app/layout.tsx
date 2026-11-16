@@ -9,12 +9,12 @@ const music = Noto_Music({ variable: "--font-music", weight: "400", subsets: ["m
 
 export const metadata: Metadata = {
   title: { default: "Saxofón Paso a Paso", template: "%s · Saxofón Paso a Paso" },
-  description: "Learn the saxophone with Spanish note names (Do, Re, Mi…), an animated 3D saxophone that shows every fingering, songs ordered by difficulty, and your own sheet music.",
+  description: "Aprendé a tocar el saxo con las notas Do, Re, Mi…, un saxo animado en 3D que muestra cada digitación, canciones ordenadas por dificultad y tus propias partituras.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${music.variable}`}>
+    <html lang="es" className={`${display.variable} ${body.variable} ${music.variable}`}>
       <body>
         <Header />
         <main className="wrap">{children}</main>

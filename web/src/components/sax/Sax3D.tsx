@@ -99,7 +99,7 @@ function SaxKey({ spec, on, onHover, occluders }: { spec: KeySpec; on: boolean; 
       )}
       {spec.id === "oct" && (
         <Html position={[0, 0.2, 0.02]} center occlude={occluders} zIndexRange={[10, 0]} className={styles.label}>
-          8va · thumb
+          8va · pulgar
         </Html>
       )}
     </group>
@@ -192,7 +192,7 @@ export default function Sax3D({ keys, playing = false, view: viewProp, onViewCha
 
   return (
     <div className={styles.wrap}>
-      <Canvas camera={{ position: VIEWS.front.toArray(), fov: 36 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }} aria-label="3D saxophone showing which keys to press">
+      <Canvas camera={{ position: VIEWS.front.toArray(), fov: 36 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }} aria-label="Saxo en 3D que muestra qué llaves apretar">
         <ambientLight intensity={0.9} />
         <hemisphereLight args={["#ffffff", "#8a7a55", 0.8]} />
         <directionalLight position={[4, 6, 8]} intensity={2.2} />
@@ -208,14 +208,14 @@ export default function Sax3D({ keys, playing = false, view: viewProp, onViewCha
         <OrbitControls ref={controls} makeDefault enablePan={false} minDistance={4} maxDistance={15} target={TARGET} />
         <CameraRig view={view} controls={controls} />
       </Canvas>
-      <div className={styles.toolbar} role="group" aria-label="Camera view">
+      <div className={styles.toolbar} role="group" aria-label="Vista de la cámara">
         {(["front", "left", "back"] as const).map((v) => (
           <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>
-            {v === "front" ? "Front" : v === "left" ? "Left side" : "Back (thumb)"}
+            {v === "front" ? "Frente" : v === "left" ? "Costado izquierdo" : "Atrás (pulgar)"}
           </button>
         ))}
       </div>
-      <p className={styles.hint} aria-live="polite">{hover ? KEY_NAME[hover] : "Drag to rotate · hover a key for its name"}</p>
+      <p className={styles.hint} aria-live="polite">{hover ? KEY_NAME[hover] : "Arrastrá para girar · pasá el mouse por una llave"}</p>
     </div>
   );
 }

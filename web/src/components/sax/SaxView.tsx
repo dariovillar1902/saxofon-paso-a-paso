@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import styles from "./sax.module.css";
 
-/** The WebGL saxophone, loaded only in the browser. */
+/** El saxo en WebGL, cargado solo en el navegador. */
 export const SaxView = dynamic(() => import("./Sax3D"), {
   ssr: false,
-  loading: () => <div className={styles.placeholder}>Loading the 3D saxophone…</div>,
+  loading: () => <div className={styles.placeholder}>Cargando el saxo en 3D…</div>,
 });

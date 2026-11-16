@@ -7,12 +7,12 @@ export function generateStaticParams() {
   return LIBRARY.map((s) => ({ id: s.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/songs/[id]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/canciones/[id]">): Promise<Metadata> {
   const { id } = await params;
-  return { title: findLibrarySong(id)?.title ?? "Song" };
+  return { title: findLibrarySong(id)?.title ?? "Canción" };
 }
 
-export default async function SongPage({ params }: PageProps<"/songs/[id]">) {
+export default async function SongPage({ params }: PageProps<"/canciones/[id]">) {
   const { id } = await params;
   return <><SongsIntro /><SongsView songId={id} /></>;
 }
