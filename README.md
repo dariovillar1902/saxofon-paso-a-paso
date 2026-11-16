@@ -24,6 +24,7 @@ ANTHROPIC_API_KEY=sk-ant-... dotnet run   # the key is optional; without it phot
 # Web (http://localhost:3000)
 cd web
 cp .env.example .env.local   # set NEXT_PUBLIC_API_URL=http://localhost:5080
+# or go through Next on one origin: NEXT_PUBLIC_API_URL=/backend and API_PROXY_URL=http://localhost:5080
 npm install
 npm run dev
 ```
