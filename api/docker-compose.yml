@@ -1,0 +1,9 @@
+# For a VPS (e.g. a DigitalOcean droplet): copy .env.example to .env, fill it in, then `docker compose up -d --build`.
+# Put Caddy or nginx in front for HTTPS (see README).
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"

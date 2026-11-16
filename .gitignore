@@ -1,0 +1,16 @@
+# web
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/.env*.local
+web/.vercel
+*.tsbuildinfo
+# api
+api/**/bin/
+api/**/obj/
+api/.env
+# misc
+.DS_Store
+.vscode/
+.idea/

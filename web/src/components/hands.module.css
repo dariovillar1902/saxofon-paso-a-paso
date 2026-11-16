@@ -1,0 +1,11 @@
+.hands { display: grid; gap: 10px; width: 100%; }
+.hand { display: grid; gap: 6px; }
+.h { font-weight: 700; font-size: 0.85rem; }
+.h span { color: var(--muted); font-weight: 500; }
+.fingers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.fg { display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 0.68rem; line-height: 1.2; color: var(--muted); }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--keyline); background: var(--key); transition: background 0.2s, transform 0.2s, border-color 0.2s; }
+.on .dot { background: var(--press); border-color: var(--press); transform: scale(1.12); }
+.fg b { font-weight: 600; color: var(--ink); }
+.fg small { min-height: 2.4em; font-size: 0.64rem; }
+.on small { color: var(--press); font-weight: 600; }
