@@ -28,7 +28,7 @@ export function Quiz({ onAnswer }: { onAnswer: (m: number) => void }) {
 
   return (
     <div className="card stack">
-      <div className="row spread"><h3>Desafío: ¿qué nota es?</h3><span className="pill">{score.right} / {score.total}</span></div>
+      <div className="row spread"><h2 className="h3">Desafío: ¿qué nota es?</h2><span className="pill">{score.right} / {score.total}</span></div>
       <p className="small muted">¿Qué nota hay en el pentagrama? Cuando respondas, el saxo te muestra su digitación.</p>
       <Staff notes={[{ m, d: 4 }]} bars={false} labels={false} minWidth={200} />
       <div className="quiz">

@@ -11,6 +11,7 @@ import { SaxView } from "./sax/SaxView";
 import { Staff } from "./Staff";
 import { Hands } from "./Hands";
 import { Quiz } from "./Quiz";
+import { Icon } from "./Icon";
 
 export function NoteExplorer() {
   const params = useSearchParams();
@@ -88,8 +89,8 @@ export function NoteExplorer() {
               </div>
             </div>
             <div className="row">
-              <button className="btn" type="button" aria-label="Bajar un semitono" onClick={() => show(Math.max(LOW, m - 1), true)}>◀</button>
-              <button className="btn" type="button" aria-label="Subir un semitono" onClick={() => show(Math.min(HIGH, m + 1), true)}>▶</button>
+              <button className="btn" type="button" aria-label="Bajar un semitono" onClick={() => show(Math.max(LOW, m - 1), true)}><Icon name="prev" /></button>
+              <button className="btn" type="button" aria-label="Subir un semitono" onClick={() => show(Math.min(HIGH, m + 1), true)}><Icon name="next" /></button>
             </div>
           </div>
         </div>
@@ -105,7 +106,7 @@ export function NoteExplorer() {
             {keys ? tips(m).map((t) => <li key={t}>{t}</li>) : <li className="warn">{solO(m)} está fuera del registro normal del saxo (de Si♭3 a Fa6). Elegí otra octava.</li>}
           </ul>
           <div className="row">
-            <button className="btn pri" type="button" disabled={!keys} onClick={() => show(m, true)}>▶ Escuchar</button>
+            <button className="btn pri" type="button" disabled={!keys} onClick={() => show(m, true)}><Icon name="play" />Escuchar</button>
             <button className="btn" type="button" onClick={walkScale}>Recorrer la escala de Do mayor</button>
           </div>
         </div>
