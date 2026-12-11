@@ -12,7 +12,7 @@ import styles from "./sax.module.css";
 export type SaxView = "front" | "left" | "back";
 type Props = { keys: KeyId[]; playing?: boolean; view?: SaxView; onViewChange?: (v: SaxView) => void };
 
-const PRESS = new THREE.Color("#12a3c4");
+const PRESS = new THREE.Color("#ff3d97");
 const PEARL = new THREE.Color("#f4eee0");
 const BRASS = "#d2ab55";
 const TARGET = new THREE.Vector3(0.3, 0.75, 0);
@@ -133,7 +133,7 @@ function Breath({ playing }: { playing: boolean }) {
   return (
     <points ref={ref}>
       <bufferGeometry><bufferAttribute attach="attributes-position" args={[positions, 3]} /></bufferGeometry>
-      <pointsMaterial ref={mat} color="#12a3c4" size={0.06} transparent opacity={0} depthWrite={false} />
+      <pointsMaterial ref={mat} color="#ff3d97" size={0.06} transparent opacity={0} depthWrite={false} />
     </points>
   );
 }
