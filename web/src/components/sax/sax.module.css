@@ -1,14 +1,16 @@
 .wrap { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 620px; max-width: 100%; }
 .wrap canvas { touch-action: none; }
 .label {
-  font: 700 11px/1 var(--f-body); color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; white-space: nowrap; pointer-events: none;
+  font: 700 11px/1 var(--f-body); color: var(--fluor-ink); background: var(--fluor);
+  padding: 3px 6px; white-space: nowrap; pointer-events: none;
 }
-.toolbar { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; flex-wrap: wrap; }
+.toolbar { position: absolute; top: 0; left: 0; display: flex; flex-wrap: wrap; border: 2px solid var(--ink); background: var(--paper); }
 .toolbar button {
-  border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: 999px;
-  padding: 4px 10px; font-size: 0.75rem; font-weight: 600;
+  border: 0; background: transparent; color: var(--ink);
+  padding: 5px 10px; font-size: 0.78rem; font-weight: 700; min-height: 32px;
 }
-.toolbar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.hint { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 0.78rem; color: var(--muted); margin: 0; }
+.toolbar button + button { border-left: 1px solid var(--line); }
+.toolbar button:hover { background: var(--fluor-soft); }
+.toolbar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.hint { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 0.8rem; color: var(--muted); margin: 0; }
 .placeholder { width: 100%; aspect-ratio: 3 / 4; max-height: 620px; display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; }

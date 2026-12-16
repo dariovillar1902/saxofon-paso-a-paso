@@ -10,6 +10,7 @@ import { useInstrument, useMySongs } from "@/lib/storage";
 import { SaxView } from "./sax/SaxView";
 import { Staff, staffLayout } from "./Staff";
 import { Hands } from "./Hands";
+import { Icon } from "./Icon";
 
 const stars = (l: number) => "★".repeat(l) + "☆".repeat(5 - l);
 type Run = { times: number[]; end: number; out: GainNode; start: number };
@@ -204,10 +205,10 @@ function Player({ song, inst, canDelete, onDelete }: { song: Song; inst: Instrum
             <Staff ref={staffRef} notes={song.notes} barBeats={tsBeats(song.ts)} pickup={song.pickup ?? 0} current={preview1 == null ? idx : -1}
               onNoteClick={(i) => { if (run.current) playFrom(i); else { setIdx(i); setPreview1(null); const n = song.notes[i]; if (n.m != null) synth.hear(n.m, inst, 0.7); } }} />
             <div className="row">
-              <button className="btn pri" type="button" onClick={toggle}>{isPlaying ? "❚❚ Pausa" : "▶ Reproducir"}</button>
-              <button className="btn" type="button" aria-label="Volver al principio" onClick={() => { const was = !!run.current; stop(); setIdx(0); if (was) playFrom(0); }}>⏮</button>
-              <button className="btn" type="button" aria-label="Nota anterior" onClick={() => step(-1)}>◀</button>
-              <button className="btn" type="button" aria-label="Nota siguiente" onClick={() => step(1)}>▶</button>
+              <button className="btn pri" type="button" onClick={toggle}>{isPlaying ? <><Icon name="pause" />Pausa</> : <><Icon name="play" />Reproducir</>}</button>
+              <button className="btn" type="button" aria-label="Volver al principio" onClick={() => { const was = !!run.current; stop(); setIdx(0); if (was) playFrom(0); }}><Icon name="rewind" /></button>
+              <button className="btn" type="button" aria-label="Nota anterior" onClick={() => step(-1)}><Icon name="prev" /></button>
+              <button className="btn" type="button" aria-label="Nota siguiente" onClick={() => step(1)}><Icon name="next" /></button>
               <label className="row small">Tempo
                 <input type="range" min={40} max={180} step={2} value={tempo} onChange={(e) => setTempo(+e.target.value)}
                   onPointerUp={() => { if (run.current) playFrom(idx); }} />

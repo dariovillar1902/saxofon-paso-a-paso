@@ -96,7 +96,7 @@ export function ImportPanel() {
     <div className="stack">
       <div className="grid3">
         <div className="card stack">
-          <h3>Archivo MusicXML</h3>
+          <h2 className="h3">Archivo MusicXML</h2>
           <p className="small muted">La opción más precisa. Casi todos los programas de partituras lo exportan (MuseScore: Archivo → Exportar → MusicXML). Acepta <code>.musicxml</code>, <code>.xml</code> y <code>.mxl</code>. Se usa la línea de arriba de la partitura.</p>
           <label className={`btn file ${serverNote || busy ? "off" : ""}`}>
             Elegir archivo
@@ -106,7 +106,7 @@ export function ImportPanel() {
           {serverNote && <p className="small warn">{serverNote}</p>}
         </div>
         <div className="card stack">
-          <h3>Foto o PDF</h3>
+          <h2 className="h3">Foto o PDF</h2>
           <p className="small muted">Claude lee una foto, captura o PDF de la partitura y escribe la melodía. Revisá el resultado antes de guardar.</p>
           <label className={`btn file ${imageOff || busy ? "off" : ""}`}>
             Elegir fotos o PDF
@@ -121,7 +121,7 @@ export function ImportPanel() {
           {reading && <button className="btn" type="button" onClick={() => abort.current?.abort()}>Cancelar</button>}
         </div>
         <div className="card stack">
-          <h3>Escribí las notas</h3>
+          <h2 className="h3">Escribí las notas</h2>
           <p className="small muted">Nombre de la nota con octava y duración en tiempos: <code>Sol4:1</code> es una negra, <code>:2</code> blanca, <code>:0.5</code> corchea. Usá <code>#</code> o <code>b</code> para sostenidos y bemoles, y <code>r:1</code> para un silencio.</p>
           <textarea id="tNotes" spellCheck={false} value={text} onChange={(e) => setText(e.target.value)} />
           <div className="row"><button className="btn" type="button" onClick={fromText}>Previsualizar estas notas</button></div>
@@ -132,7 +132,7 @@ export function ImportPanel() {
 
       {raw && result && (
         <div className="card stack" ref={previewRef}>
-          <h3>Revisá y guardá</h3>
+          <h2 className="h3">Revisá y guardá</h2>
           <div className="form">
             <label>Título <input id="iTitle" type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
             <label>La partitura está escrita para

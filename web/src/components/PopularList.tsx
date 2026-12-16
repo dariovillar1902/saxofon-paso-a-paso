@@ -22,7 +22,7 @@ export function PopularList() {
         if (!g.length) return null;
         return (
           <section key={l} className="stack">
-            <div className="lvl"><span className="label">Nivel {l} · {LEVELS[l]}</span><span className="stars">{stars(l)}</span></div>
+            <div className="lvl"><h2 className="label">Nivel {l} · {LEVELS[l]}</h2><span className="stars">{stars(l)}</span></div>
             <div className="pgrid">
               {g.map((p) => {
                 const q = encodeURIComponent(`${p.t} ${p.a.split("·")[0]}`);
