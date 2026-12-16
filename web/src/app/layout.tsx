@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Libre_Franklin, Noto_Music } from "next/font/google";
 import { Header } from "@/components/Header";
 import "./globals.css";
+import { Clarity } from "@/components/clarity";
 
 const display = Big_Shoulders({ variable: "--font-display", subsets: ["latin"], weight: ["800", "900"] });
 const body = Libre_Franklin({ variable: "--font-body", subsets: ["latin"] });
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip" href="#contenido">Saltar al contenido</a>
         <Header />
         <main id="contenido" className="wrap">{children}</main>
+        <Clarity />
       </body>
     </html>
   );
